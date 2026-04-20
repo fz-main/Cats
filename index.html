@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kočičí Kavárna · Cat Café · Katzencafé</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ee;
+    --warm: #f5e6d0;
+    --brown: #6b3f1e;
+    --accent: #c97b3a;
+    --dark: #2c1a0e;
+    --text: #3d2b1f;
+    --soft: #e8d5bc;
+    --paw: #d4956a;
+    --black-cat: #1a1a1a;
+    --orange-cat: #e07b2e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* LANG SWITCHER */
+  .lang-bar {
+    background: var(--dark);
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 8px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .lang-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    transition: all .25s;
+  }
+  .lang-btn.active, .lang-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* NAV */
+  nav {
+    background: var(--cream);
+    border-bottom: 1px solid var(--soft);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 38px;
+    z-index: 999;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--brown);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--brown);
+    border-radius: 2px;
+    transition: all .3s;
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 98px;
+    left: 0; right: 0;
+    background: var(--cream);
+    border-bottom: 2px solid var(--soft);
+    padding: 20px;
+    z-index: 998;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--soft);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 92vh;
+    background: linear-gradient(150deg, #fdf0e0 0%, #f5dfc0 50%, #ecdbb5 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 20%, rgba(201,123,58,0.08) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 80%, rgba(107,63,30,0.06) 0%, transparent 50%);
+  }
+  .paw-bg {
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.04;
+    user-select: none;
+    pointer-events: none;
+  }
+  .paw-bg:nth-child(1) { top: 5%; left: 5%; transform: rotate(-20deg); }
+  .paw-bg:nth-child(2) { top: 60%; right: 5%; transform: rotate(30deg); font-size: 90px; }
+  .paw-bg:nth-child(3) { bottom: 10%; left: 20%; transform: rotate(10deg); font-size: 70px; }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 8vw, 76px);
+    color: var(--brown);
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .hero h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .hero-sub {
+    font-size: clamp(14px, 3vw, 18px);
+    color: var(--text);
+    opacity: .7;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+  .hero-photos {
+    display: flex;
+    gap: 16px;
+    margin: 32px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 900px;
+  }
+  .hero-photo {
+    width: clamp(120px, 28vw, 280px);
+    height: clamp(140px, 32vw, 320px);
+    object-fit: cover;
+    border-radius: 160px 160px 20px 20px;
+    box-shadow: 0 16px 48px rgba(107,63,30,0.2);
+    transition: transform .4s;
+  }
+  .hero-photo:hover { transform: translateY(-8px) scale(1.02); }
+  .hero-photo:nth-child(2) {
+    border-radius: 20px 20px 160px 160px;
+    margin-top: 40px;
+  }
+  .hero-photo:nth-child(3) {
+    border-radius: 160px 20px 160px 20px;
+    margin-top: -20px;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 16px;
+  }
+  .btn-primary {
+    background: var(--brown);
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all .3s;
+    box-shadow: 0 6px 20px rgba(107,63,30,0.3);
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--brown);
+    padding: 14px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    border: 2px solid var(--brown);
+    transition: all .3s;
+  }
+  .btn-outline:hover { background: var(--warm); }
+
+  /* SECTION COMMON */
+  section { padding: 80px 24px; max-width: 1100px; margin: 0 auto; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    color: var(--brown);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--text);
+    opacity: .65;
+    font-size: 15px;
+    margin-bottom: 48px;
+  }
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin: 0 auto 48px;
+  }
+
+  /* ABOUT */
+  .about-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .about-img {
+    width: 100%;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(107,63,30,0.18);
+    aspect-ratio: 4/3;
+    object-fit: cover;
+  }
+  .about-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--brown);
+    margin-bottom: 16px;
+  }
+  .about-text p {
+    line-height: 1.8;
+    color: var(--text);
+    opacity: .8;
+    margin-bottom: 16px;
+    font-size: 15px;
+  }
+  .facts {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .fact {
+    background: var(--warm);
+    padding: 16px 20px;
+    border-radius: 16px;
+    text-align: center;
+    flex: 1;
+    min-width: 100px;
+  }
+  .fact-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .fact-label { font-size: 12px; color: var(--text); opacity: .7; margin-top: 4px; }
+
+  /* CATS GALLERY */
+  .cats-section { background: var(--warm); padding: 80px 0; }
+  .cats-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .cats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .cat-card {
+    background: var(--cream);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(107,63,30,0.1);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .cat-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(107,63,30,0.18); }
+  .cat-img-wrap {
+    height: 240px;
+    overflow: hidden;
+    position: relative;
+    background: var(--soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+  }
+  .cat-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .4s;
+  }
+  .cat-card:hover .cat-img-wrap img { transform: scale(1.06); }
+  .cat-info { padding: 20px; }
+  .cat-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--brown);
+    margin-bottom: 4px;
+  }
+  .cat-trait {
+    display: inline-block;
+    background: var(--warm);
+    color: var(--accent);
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .cat-desc { font-size: 14px; color: var(--text); opacity: .7; line-height: 1.6; }
+
+  /* MENU */
+  .menu-section { background: var(--dark); color: #fff; padding: 80px 0; }
+  .menu-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .menu-inner .section-title { color: var(--soft); }
+  .menu-inner .section-sub { color: rgba(255,255,255,0.5); }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .menu-cat {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 28px;
+  }
+  .menu-cat h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--paw);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    gap: 12px;
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .item-name { font-size: 14px; color: rgba(255,255,255,0.85); flex: 1; }
+  .item-desc { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+  .item-price {
+    font-family: 'Playfair Display', serif;
+    color: var(--paw);
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  /* QR CODE */
+  .qr-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 48px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 32px;
+    flex-wrap: wrap;
+  }
+  .qr-box {
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  #qrcode canvas, #qrcode img { border-radius: 8px; }
+  .qr-label {
+    font-size: 12px;
+    color: var(--dark);
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .qr-text h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--soft);
+    margin-bottom: 10px;
+  }
+  .qr-text p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.6; max-width: 300px; }
+
+  /* REVIEWS */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .review-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 4px 24px rgba(107,63,30,0.08);
+    position: relative;
+  }
+  .review-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: var(--soft);
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    line-height: 1;
+  }
+  .review-stars { color: #f5a623; font-size: 16px; margin-bottom: 12px; }
+  .review-text { font-size: 14px; line-height: 1.7; color: var(--text); opacity: .8; margin-bottom: 16px; }
+  .review-author { font-weight: 700; color: var(--brown); font-size: 14px; }
+  .review-meta { font-size: 12px; color: var(--text); opacity: .5; margin-top: 4px; }
+  .review-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .badge {
+    background: var(--warm);
+    color: var(--accent);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  /* INFO */
+  .info-section { background: var(--warm); padding: 80px 0; }
+  .info-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .info-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(107,63,30,0.08);
+  }
+  .info-icon { font-size: 36px; margin-bottom: 14px; }
+  .info-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--brown);
+    margin-bottom: 10px;
+  }
+  .info-card p { font-size: 14px; color: var(--text); opacity: .7; line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 40px 24px;
+  }
+  footer .logo-f {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--paw);
+    margin-bottom: 12px;
+  }
+  footer p { font-size: 13px; margin-bottom: 6px; }
+  footer a { color: var(--paw); text-decoration: none; }
+
+  /* HIDDEN LANG */
+  [data-lang] { display: none; }
+  body.lang-cs [data-lang="cs"] { display: block; }
+  body.lang-en [data-lang="en"] { display: block; }
+  body.lang-de [data-lang="de"] { display: block; }
+  body.lang-ru [data-lang="ru"] { display: block; }
+
+  /* For inline spans */
+  span[data-lang] { display: none; }
+  body.lang-cs span[data-lang="cs"] { display: inline; }
+  body.lang-en span[data-lang="en"] { display: inline; }
+  body.lang-de span[data-lang="de"] { display: inline; }
+  body.lang-ru span[data-lang="ru"] { display: inline; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .about-wrap { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    nav { height: 58px; }
+    .hero-photo:nth-child(2), .hero-photo:nth-child(3) { display: none; }
+    .hero-photo { width: 220px; height: 260px; }
+    .qr-wrap { flex-direction: column; text-align: center; }
+    .qr-text p { max-width: 100%; }
+  }
+  @media (max-width: 480px) {
+    section { padding: 50px 16px; }
+    .hero { padding: 40px 16px 60px; }
+  }
+
+  /* SCROLL ANIMATION */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body class="lang-cs">
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('cs')">🇨🇿 CZ</button>
+  <button class="lang-btn" onclick="setLang('en')">🇬🇧 EN</button>
+  <button class="lang-btn" onclick="setLang('de')">🇩🇪 DE</button>
+  <button class="lang-btn" onclick="setLang('ru')">🇷🇺 RU</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🐱 <span>
+    <span data-lang="cs">Kočičí Kavárna</span>
+    <span data-lang="en">Cat Café</span>
+    <span data-lang="de">Katzencafé</span>
+    <span data-lang="ru">Кошачья Кофейня</span>
+  </span></div>
+  <ul class="nav-links">
+    <li><a href="#about"><span data-lang="cs">O nás</span><span data-lang="en">About</span><span data-lang="de">Über uns</span><span data-lang="ru">О нас</span></a></li>
+    <li><a href="#cats"><span data-lang="cs">Naše kočky</span><span data-lang="en">Our Cats</span><span data-lang="de">Unsere Katzen</span><span data-lang="ru">Наши кошки</span></a></li>
+    <li><a href="#menu"><span data-lang="cs">Menu</span><span data-lang="en">Menu</span><span data-lang="de">Menü</span><span data-lang="ru">Меню</span></a></li>
+    <li><a href="#reviews"><span data-lang="cs">Recenze</span><span data-lang="en">Reviews</span><span data-lang="de">Bewertungen</span><span data-lang="ru">Отзывы</span></a></li>
+    <li><a href="#info"><span data-lang="cs">Kontakt</span><span data-lang="en">Contact</span><span data-lang="de">Kontakt</span><span data-lang="ru">Контакты</span></a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()"><span data-lang="cs">O nás</span><span data-lang="en">About</span><span data-lang="de">Über uns</span><span data-lang="ru">О нас</span></a>
+  <a href="#cats" onclick="toggleMenu()"><span data-lang="cs">Naše kočky</span><span data-lang="en">Our Cats</span><span data-lang="de">Unsere Katzen</span><span data-lang="ru">Наши кошки</span></a>
+  <a href="#menu" onclick="toggleMenu()"><span data-lang="cs">Menu</span><span data-lang="en">Menu</span><span data-lang="de">Menü</span><span data-lang="ru">Меню</span></a>
+  <a href="#reviews" onclick="toggleMenu()"><span data-lang="cs">Recenze</span><span data-lang="en">Reviews</span><span data-lang="de">Bewertungen</span><span data-lang="ru">Отзывы</span></a>
+  <a href="#info" onclick="toggleMenu()"><span data-lang="cs">Kontakt</span><span data-lang="en">Contact</span><span data-lang="de">Kontakt</span><span data-lang="ru">Контакты</span></a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="paw-bg">🐾</div>
+  <div class="paw-bg">🐾</div>
+  <div class="paw-bg">🐾</div>
+  <div class="hero-tag">☕ + 🐱 = 🥰</div>
+  <h1>
+    <span data-lang="cs">Kočičí<br><em>Kavárna</em></span>
+    <span data-lang="en">Cat<br><em>Café</em></span>
+    <span data-lang="de">Katzen<br><em>café</em></span>
+    <span data-lang="ru">Кошачья<br><em>Кофейня</em></span>
+  </h1>
+  <p class="hero-sub">
+    <span data-lang="cs">Útulné místo, kde káva chutná lépe s kočkou v klíně</span>
+    <span data-lang="en">A cozy place where coffee tastes better with a cat in your lap</span>
+    <span data-lang="de">Ein gemütlicher Ort, wo Kaffee besser schmeckt mit einer Katze im Schoß</span>
+    <span data-lang="ru">Уютное место, где кофе вкуснее с кошкой на коленях</span>
+  </p>
+  <div class="hero-photos">
+    <img src="/mnt/user-data/uploads/1776705564173_image.png" alt="Kavárna" class="hero-photo">
+    <img src="/mnt/user-data/uploads/1776705569475_image.png" alt="Černá kočka" class="hero-photo">
+    <img src="/mnt/user-data/uploads/1776705581038_image.png" alt="Oranžová kočka" class="hero-photo">
+  </div>
+  <div class="hero-btns">
+    <a href="#cats" class="btn-primary">
+      <span data-lang="cs">🐾 Poznat naše kočky</span>
+      <span data-lang="en">🐾 Meet Our Cats</span>
+      <span data-lang="de">🐾 Unsere Katzen kennen</span>
+      <span data-lang="ru">🐾 Познакомиться с кошками</span>
+    </a>
+    <a href="#menu" class="btn-outline">
+      <span data-lang="cs">☕ Zobrazit menu</span>
+      <span data-lang="en">☕ View Menu</span>
+      <span data-lang="de">☕ Menü ansehen</span>
+      <span data-lang="ru">☕ Смотреть меню</span>
+    </a>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrap fade-up">
+    <img src="/mnt/user-data/uploads/1776705564173_image.png" alt="Interior" class="about-img">
+    <div class="about-text">
+      <div data-lang="cs">
+        <h3>Vítejte v našem světě</h3>
+        <p>Jsme jedinečná kočičí kavárna, kde si můžete vychutnat skvělou kávu, domácí dezerty a společnost přátelských koček. Naše kavárna je místo klidu, pohody a radosti — pro milovníky koček i pro ty, kteří je teprve poznávají.</p>
+        <p>Každá kočka má svůj charakter a svůj příběh. Přijďte si sednout, dejte si šálek aromatické kávy a nechejte se unést mňoukavou atmosférou.</p>
+      </div>
+      <div data-lang="en">
+        <h3>Welcome to Our World</h3>
+        <p>We are a unique cat café where you can enjoy great coffee, homemade desserts and the company of friendly cats. Our café is a place of peace, comfort and joy — for cat lovers and those discovering them for the first time.</p>
+        <p>Each cat has its own character and story. Come sit down, have a cup of aromatic coffee and let yourself be carried away by the purring atmosphere.</p>
+      </div>
+      <div data-lang="de">
+        <h3>Willkommen in unserer Welt</h3>
+        <p>Wir sind ein einzigartiges Katzencafé, wo Sie großartigen Kaffee, hausgemachte Desserts und die Gesellschaft freundlicher Katzen genießen können. Unser Café ist ein Ort des Friedens, des Komforts und der Freude — für Katzenliebhaber und solche, die sie erst kennenlernen.</p>
+        <p>Jede Katze hat ihren eigenen Charakter und ihre eigene Geschichte. Kommen Sie, setzen Sie sich, trinken Sie eine Tasse aromatischen Kaffees und lassen Sie sich von der schnurrenden Atmosphäre mitreißen.</p>
+      </div>
+      <div data-lang="ru">
+        <h3>Добро пожаловать в наш мир</h3>
+        <p>Мы — уникальная кошачья кофейня, где можно насладиться отличным кофе, домашними десертами и компанией дружелюбных кошек. Наше кафе — место покоя, уюта и радости — для любителей кошек и для тех, кто только с ними знакомится.</p>
+        <p>У каждой кошки свой характер и своя история. Приходите, присаживайтесь, выпейте чашку ароматного кофе и дайте себе унестись мурчащей атмосферой.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><div class="fact-num">5★</div><div class="fact-label"><span data-lang="cs">Hodnocení</span><span data-lang="en">Rating</span><span data-lang="de">Bewertung</span><span data-lang="ru">Рейтинг</span></div></div>
+        <div class="fact"><div class="fact-num">4</div><div class="fact-label"><span data-lang="cs">Kočičky</span><span data-lang="en">Cats</span><span data-lang="de">Katzen</span><span data-lang="ru">Кошки</span></div></div>
+        <div class="fact"><div class="fact-num">100+</div><div class="fact-label"><span data-lang="cs">Spokojených hostů</span><span data-lang="en">Happy guests</span><span data-lang="de">Glückliche Gäste</span><span data-lang="ru">Довольных гостей</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATS GALLERY -->
+<div class="cats-section" id="cats">
+  <div class="cats-inner">
+    <p class="section-title fade-up">
+      <span data-lang="cs">Naše rezidentky 🐱</span>
+      <span data-lang="en">Our Residents 🐱</span>
+      <span data-lang="de">Unsere Bewohnerinnen 🐱</span>
+      <span data-lang="ru">Наши резидентки 🐱</span>
+    </p>
+    <div class="divider"></div>
+    <div class="cats-grid">
+      <!-- Cat 1 - Black cat -->
+      <div class="cat-card fade-up">
+        <div class="cat-img-wrap">
+          <img src="/mnt/user-data/uploads/1776705569475_image.png" alt="Luna">
+        </div>
+        <div class="cat-info">
+          <div class="cat-name">Luna</div>
+          <div class="cat-trait">
+            <span data-lang="cs">🌙 Tajemná</span>
+            <span data-lang="en">🌙 Mysterious</span>
+            <span data-lang="de">🌙 Geheimnisvoll</span>
+            <span data-lang="ru">🌙 Загадочная</span>
+          </div>
+          <div class="cat-desc">
+            <span data-lang="cs">Luna miluje sluneční paprsky a sledování ulice z okna. Ráda se válí na zádech a pozoruje svět z jiného úhlu. Nechá se pohladit, ale pouze když ona sama uzná za vhodné.</span>
+            <span data-lang="en">Luna loves sunbeams and watching the street from the window. She loves lying on her back and observing the world from a different angle. She lets herself be petted, but only when she sees fit.</span>
+            <span data-lang="de">Luna liebt Sonnenstrahlen und das Beobachten der Straße vom Fenster aus. Sie liegt gerne auf dem Rücken und beobachtet die Welt aus einem anderen Winkel. Sie lässt sich streicheln, aber nur wenn sie es für angemessen hält.</span>
+            <span data-lang="ru">Луна обожает солнечные лучи и наблюдать за улицей из окна. Любит валяться на спине и смотреть на мир под другим углом. Дается погладить, но только когда сама сочтет нужным.</span>
+          </div>
+        </div>
+      </div>
+      <!-- Cat 2 - Orange cat -->
+      <div class="cat-card fade-up">
+        <div class="cat-img-wrap">
+          <img src="/mnt/user-data/uploads/1776705581038_image.png" alt="Biscuit">
+        </div>
+        <div class="cat-info">
+          <div class="cat-name">Biscuit</div>
+          <div class="cat-trait">
+            <span data-lang="cs">😴 Filosof odpočinku</span>
+            <span data-lang="en">😴 Rest Philosopher</span>
+            <span data-lang="de">😴 Ruhe-Philosoph</span>
+            <span data-lang="ru">😴 Философ отдыха</span>
+          </div>
+          <div class="cat-desc">
+            <span data-lang="cs">Biscuit je mistrem relaxace. Najdete ho na oblíbeném místě nahoře na škrabadlu s lahodně svěšenou tlapkou. Nespěchá nikam — a vám možná ukáže, jak na to.</span>
+            <span data-lang="en">Biscuit is a relaxation master. You'll find him in his favourite spot atop the scratching post with a paw elegantly dangling. He's in no rush — and might just show you how it's done.</span>
+            <span data-lang="de">Biscuit ist ein Meister der Entspannung. Sie finden ihn auf seinem Lieblingsplatz oben auf dem Kratzbaum mit einer elegant herabhängenden Pfote. Er hat es nirgendwo eilig — und zeigt Ihnen vielleicht, wie es geht.</span>
+            <span data-lang="ru">Biscuit — мастер релаксации. Его можно найти на любимом месте на верхней платформе когтеточки со свисающей лапой. Он никуда не торопится — и, возможно, покажет вам как это делается.</span>
+          </div>
+        </div>
+      </div>
+      <!-- Cat 3 - Playful (emoji placeholder) -->
+      <div class="cat-card fade-up">
+        <div class="cat-img-wrap" style="background: linear-gradient(135deg, #fde8c8, #f5c89a);">
+          <span style="font-size:90px;">🐱</span>
+        </div>
+        <div class="cat-info">
+          <div class="cat-name">Mochi</div>
+          <div class="cat-trait">
+            <span data-lang="cs">⚡ Hravá</span>
+            <span data-lang="en">⚡ Playful</span>
+            <span data-lang="de">⚡ Verspielt</span>
+            <span data-lang="ru">⚡ Игривая</span>
+          </div>
+          <div class="cat-desc">
+            <span data-lang="cs">Mochi je energická střela, která vždy hledá nové dobrodružství. Zamiluje si každé kolečko, každý papírek a každou ruku připravenou ke hře. Přijďte si se mnou pohrát!</span>
+            <span data-lang="en">Mochi is an energetic little rocket always looking for new adventure. She falls in love with every toy ball, every bit of paper and every hand ready for play. Come play with me!</span>
+            <span data-lang="de">Mochi ist eine energiegeladene Rakete, die immer nach neuen Abenteuern sucht. Sie verliebt sich in jeden Ball, jedes Stück Papier und jede Hand, die zum Spielen bereit ist. Komm, spiel mit mir!</span>
+            <span data-lang="ru">Мочи — энергичный снаряд, который всегда ищет новых приключений. Влюбляется в каждый шарик, каждый кусочек бумаги и каждую руку, готовую поиграть. Приходи поиграть со мной!</span>
+          </div>
+        </div>
+      </div>
+      <!-- Cat 4 - Gentle -->
+      <div class="cat-card fade-up">
+        <div class="cat-img-wrap" style="background: linear-gradient(135deg, #e8e0f0, #d4c9e8);">
+          <span style="font-size:90px;">😸</span>
+        </div>
+        <div class="cat-info">
+          <div class="cat-name">Fialka</div>
+          <div class="cat-trait">
+            <span data-lang="cs">💜 Něžná</span>
+            <span data-lang="en">💜 Gentle</span>
+            <span data-lang="de">💜 Sanft</span>
+            <span data-lang="ru">💜 Нежная</span>
+          </div>
+          <div class="cat-desc">
+            <span data-lang="cs">Fialka je tichá duše, která vás vždy najde, když máte těžký den. Přijde sama, lehce si sedne vedle vás a začne přást. Příroda zná nejlepší terapii.</span>
+            <span data-lang="en">Fialka is a quiet soul who always finds you when you've had a hard day. She comes on her own, gently sits beside you and starts to purr. Nature knows the best therapy.</span>
+            <span data-lang="de">Fialka ist eine stille Seele, die Sie immer findet, wenn Sie einen schweren Tag hatten. Sie kommt von allein, setzt sich sanft neben Sie und beginnt zu schnurren. Die Natur kennt die beste Therapie.</span>
+            <span data-lang="ru">Фиалка — тихая душа, которая всегда найдет вас в тяжелый день. Сама подходит, тихо садится рядом и начинает мурчать. Природа знает лучшую терапию.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<div class="menu-section" id="menu">
+  <div class="menu-inner">
+    <p class="section-title fade-up">
+      <span data-lang="cs">☕ Menu</span>
+      <span data-lang="en">☕ Menu</span>
+      <span data-lang="de">☕ Menü</span>
+      <span data-lang="ru">☕ Меню</span>
+    </p>
+    <p class="section-sub fade-up">
+      <span data-lang="cs">Přijímáme platby v CZK i EUR · Platební kartou</span>
+      <span data-lang="en">We accept CZK and EUR · Card payments welcome</span>
+      <span data-lang="de">Wir akzeptieren CZK und EUR · Kartenzahlung möglich</span>
+      <span data-lang="ru">Принимаем CZK и EUR · Оплата картой</span>
+    </p>
+    <div class="divider" style="background:var(--paw)"></div>
+    <div class="menu-grid fade-up">
+      <div class="menu-cat">
+        <h4>☕ <span data-lang="cs">Káva</span><span data-lang="en">Coffee</span><span data-lang="de">Kaffee</span><span data-lang="ru">Кофе</span></h4>
+        <div class="menu-item"><div><div class="item-name">Espresso</div></div><div class="item-price">55 Kč</div></div>
+        <div class="menu-item"><div><div class="item-name">Cappuccino</div></div><div class="item-price">75 Kč</div></div>
+        <div class="menu-item"><div><div class="item-name">Latte</div></div><div class="item-price">80 Kč</div></div>
+        <div class="menu-item"><div><div class="item-name">Flat White</div></div><div class="item-price">85 Kč</div></div>
+        <div class="menu-item"><div><div class="item-name">Cold Brew</div></div><div class="item-price">90 Kč</div></div>
+        <div class="menu-item"><div><div class="item-name"><span data-lang="cs">Filtrovaná káva</span><span data-lang="en">Filter Coffee</span><span data-lang="de">Filterkaffee</span><span data-lang="ru">Фильтр-кофе</span></div></div><div class="item-price">65 Kč</div></div>
+      </div>
+      <div class="menu-cat">
+        <h4>🍵 <span data-lang="cs">Teplé nápoje</span><span data-lang="en">Hot Drinks</span><span data-lang="de">Heiße Getränke</span><span data-lang="ru">Горячие напитки</span></h4>
+        <div class="menu-item"><div><div class="item-name"><span data-lang="cs">Čaj výběrový</span><span data-lang="en">Specialty Tea</span><span data-lang="de">Ausgewählter Tee</span><span data-lang="ru">Избранный чай</span></div></div><div class="item-price">60 Kč</div></div>
+        <div class="menu-item"><div><div class="item-name">Matcha Latte</div></div><div class="item-price">90 Kč</div></div>
+        <div class="menu-item"><div><div class="item-name"><span data-lang="cs">Horká čokoláda</span><span data-lang="en">Hot Chocolate</span><span data-lang="de">Heiße Schokolade</span><span data-lang="ru">Горячий шоколад</span></div></div><div class="item-price">80 Kč</div></div>
+        <div class="menu-item"><div><div class="item-name"><span data-lang="cs">Zlaté mléko</span><span data-lang="en">Golden Milk</span><span data-lang="de">Goldene Milch</span><span data-lang="ru">Золотое молоко</span></div></div><div class="item-price">85 Kč</div></div>
+      </div>
+      <div class="menu-cat">
+        <h4>🍰 <span data-lang="cs">Dezerty</span><span data-lang="en">Desserts</span><span data-lang="de">Desserts</span><span data-lang="ru">Десерты</span></h4>
+        <div class="menu-item"><div><div class="item-name"><span data-lang="cs">Domácí cheesecake</span><span data-lang="en">Homemade Cheesecake</span><span data-lang="de">Hausgemachter Cheesecake</span><span data-lang="ru">Домашний чизкейк</span></div></div><div class="item-price">90 Kč</div></div>
+        <div class="menu-item"><div><div class="item-name"><span data-lang="cs">Brownie s ořechy</span><span data-lang="en">Walnut Brownie</span><span data-lang="de">Nuss-Brownie</span><span data-lang="ru">Брауни с орехами</span></div></div><div class="item-price">75 Kč</div></div>
+        <div class="menu-item"><div><div class="item-name"><span data-lang="cs">Koláč dne</span><span data-lang="en">Cake of the Day</span><span data-lang="de">Kuchen des Tages</span><span data-lang="ru">Пирог дня</span></div></div><div class="item-price">80 Kč</div></div>
+        <div class="menu-item"><div><div class="item-name"><span data-lang="cs">Medovník</span><span data-lang="en">Honey Cake</span><span data-lang="de">Honigkuchen</span><span data-lang="ru">Медовик</span></div></div><div class="item-price">85 Kč</div></div>
+        <div class="menu-item"><div><div class="item-name"><span data-lang="cs">Makronky (2 ks)</span><span data-lang="en">Macarons (2 pcs)</span><span data-lang="de">Macarons (2 Stk)</span><span data-lang="ru">Макаруны (2 шт)</span></div></div><div class="item-price">70 Kč</div></div>
+      </div>
+      <div class="menu-cat">
+        <h4>🥤 <span data-lang="cs">Studené nápoje</span><span data-lang="en">Cold Drinks</span><span data-lang="de">Kalte Getränke</span><span data-lang="ru">Холодные напитки</span></h4>
+        <div class="menu-item"><div><div class="item-name"><span data-lang="cs">Limonáda domácí</span><span data-lang="en">Homemade Lemonade</span><span data-lang="de">Hausgemachte Limonade</span><span data-lang="ru">Домашний лимонад</span></div></div><div class="item-price">70 Kč</div></div>
+        <div class="menu-item"><div><div class="item-name"><span data-lang="cs">Ovocné smoothie</span><span data-lang="en">Fruit Smoothie</span><span data-lang="de">Frucht-Smoothie</span><span data-lang="ru">Фруктовый смузи</span></div></div><div class="item-price">85 Kč</div></div>
+        <div class="menu-item"><div><div class="item-name"><span data-lang="cs">Minerálka</span><span data-lang="en">Mineral Water</span><span data-lang="de">Mineralwasser</span><span data-lang="ru">Минеральная вода</span></div></div><div class="item-price">40 Kč</div></div>
+        <div class="menu-item"><div><div class="item-name">Iced Latte</div></div><div class="item-price">90 Kč</div></div>
+      </div>
+    </div>
+
+    <!-- QR CODE -->
+    <div class="qr-wrap fade-up">
+      <div class="qr-box">
+        <div id="qrcode"></div>
+        <div class="qr-label">
+          <span data-lang="cs">Skenujte pro menu</span>
+          <span data-lang="en">Scan for menu</span>
+          <span data-lang="de">Für Menü scannen</span>
+          <span data-lang="ru">Сканируйте меню</span>
+        </div>
+      </div>
+      <div class="qr-text">
+        <h4>
+          <span data-lang="cs">📱 Menu v telefonu</span>
+          <span data-lang="en">📱 Menu on your phone</span>
+          <span data-lang="de">📱 Menü auf dem Handy</span>
+          <span data-lang="ru">📱 Меню на телефоне</span>
+        </h4>
+        <p>
+          <span data-lang="cs">Naskenujte QR kód a prohlédněte si aktuální menu přímo ve svém telefonu. Vždy aktuální, vždy po ruce.</span>
+          <span data-lang="en">Scan the QR code and view the current menu right on your phone. Always up to date, always at hand.</span>
+          <span data-lang="de">Scannen Sie den QR-Code und sehen Sie sich die aktuelle Speisekarte direkt auf Ihrem Telefon an. Immer aktuell, immer zur Hand.</span>
+          <span data-lang="ru">Отсканируйте QR-код и просмотрите актуальное меню прямо на своём телефоне. Всегда актуально, всегда под рукой.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <p class="section-title fade-up">
+    <span data-lang="cs">Co říkají hosté 💬</span>
+    <span data-lang="en">What Guests Say 💬</span>
+    <span data-lang="de">Was Gäste sagen 💬</span>
+    <span data-lang="ru">Что говорят гости 💬</span>
+  </p>
+  <div class="divider"></div>
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        <span data-lang="cs">Velmi útulná kavárna s neuvěřitelnou atmosférou klidu a pohody. Žijí zde opravdoví chlupatí kotíci — společenští, laskaví a vůbec nevadí jim pozornost. Zatímco pijete kávu, může se k vám usadit mňoukající soused — a to je zvláštní potěšení 🐾 Káva je zde skutečně chutná — aromatická, se správným pražením. A dezerty… mmm! Domácí, čerstvé a se srdcem.</span>
+        <span data-lang="en">Very cozy café with an incredible atmosphere of peace and comfort. Real fluffy cats live here — sociable, affectionate and not at all bothered by attention. While you drink your coffee, a purring neighbour may settle next to you — and that's a special pleasure 🐾 The coffee here is truly delicious — aromatic, with the right roast. And the desserts… mmm! Homemade, fresh and with heart.</span>
+        <span data-lang="de">Sehr gemütliches Café mit einer unglaublichen Atmosphäre von Ruhe und Wohlbefinden. Hier leben echte flauschige Kätzchen — gesellig, liebevoll und stören sich gar nicht an Aufmerksamkeit. Während Sie Ihren Kaffee trinken, kann sich ein schnurrender Nachbar neben Sie setzen — das ist ein besonderes Vergnügen 🐾</span>
+        <span data-lang="ru">Очень уютное кафе с невероятной атмосферой уюта и покоя. Здесь живут настоящие пушистые котики — общительные, ласковые и совсем не против внимания. Пока пьёшь кофе, рядом может устроиться мурчащий сосед — и это отдельное удовольствие 🐾 Кофе здесь действительно вкусный — ароматный, с правильной обжаркой. А десерты… ммм! Домашние, свежие и с душой.</span>
+      </p>
+      <div class="review-author">Evgeniya Petrova</div>
+      <div class="review-meta">
+        <span data-lang="cs">Místní expert · 42 recenzí · Před 8 měsíci</span>
+        <span data-lang="en">Local Expert · 42 reviews · 8 months ago</span>
+        <span data-lang="de">Lokaler Experte · 42 Bewertungen · Vor 8 Monaten</span>
+        <span data-lang="ru">Местный эксперт · 42 отзыва · 8 месяцев назад</span>
+      </div>
+      <div class="review-badges">
+        <span class="badge">100–200 Kč</span>
+        <span class="badge">
+          <span data-lang="cs">Jídlo ★5</span><span data-lang="en">Food ★5</span><span data-lang="de">Essen ★5</span><span data-lang="ru">Еда ★5</span>
+        </span>
+        <span class="badge">
+          <span data-lang="cs">Atmosféra ★5</span><span data-lang="en">Atmosphere ★5</span><span data-lang="de">Atmosphäre ★5</span><span data-lang="ru">Атмосфера ★5</span>
+        </span>
+        <span class="badge">
+          <span data-lang="cs">Ticho</span><span data-lang="en">Quiet</span><span data-lang="de">Ruhig</span><span data-lang="ru">Тихо</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        <span data-lang="cs">Kočky ✅ Káva ✅ Pohoda ✅ Ideální kombinace pro dokonalý den. Nemohu si představit lepší místo k relaxaci.</span>
+        <span data-lang="en">Cats ✅ Coffee ✅ Chill ✅ The ideal combination for a perfect day. Can't imagine a better place to relax.</span>
+        <span data-lang="de">Katzen ✅ Kaffee ✅ Entspannung ✅ Die ideale Kombination für einen perfekten Tag. Kann mir keinen besseren Ort zum Entspannen vorstellen.</span>
+        <span data-lang="ru">Кошки ✅ Кофе ✅ Релакс ✅ Идеальная комбинация для идеального дня. Не могу представить лучшего места для отдыха.</span>
+      </p>
+      <div class="review-author">Jan Schlehofer</div>
+      <div class="review-meta">
+        <span data-lang="cs">Místní expert · 67 recenzí · Před 5 měsíci</span>
+        <span data-lang="en">Local Expert · 67 reviews · 5 months ago</span>
+        <span data-lang="de">Lokaler Experte · 67 Bewertungen · Vor 5 Monaten</span>
+        <span data-lang="ru">Местный эксперт · 67 отзывов · 5 месяцев назад</span>
+      </div>
+      <div class="review-badges">
+        <span class="badge">1–100 Kč</span>
+        <span class="badge">
+          <span data-lang="cs">Bez rezervace</span><span data-lang="en">No reservation</span><span data-lang="de">Ohne Reservierung</span><span data-lang="ru">Без брони</span>
+        </span>
+        <span class="badge">
+          <span data-lang="cs">Bez čekání</span><span data-lang="en">No wait</span><span data-lang="de">Keine Wartezeit</span><span data-lang="ru">Без ожидания</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">
+        <span data-lang="cs">Skvělá kavárna! Velmi chutná káva a zákusky. Je tak útulné trávit čas s kočkami! Vše je velmi čisté a příjemné. Dokonce jsem vypil druhý šálek kávy. Také lze platit eurem. Kočky tak uklidňují. Velmi doporučuji.</span>
+        <span data-lang="en">Great café! Very tasty coffee and pastries. It's so cozy spending time with the cats! Everything is very clean and pleasant. I even had a second cup of coffee. You can also pay in euros. The cats are so relaxing. Highly recommend.</span>
+        <span data-lang="de">Tolles Café! Sehr leckerer Kaffee und Gebäck. Es ist so gemütlich, Zeit mit den Katzen zu verbringen! Alles ist sehr sauber und angenehm. Ich trank sogar eine zweite Tasse Kaffee. Man kann auch in Euro bezahlen. Die Katzen sind so entspannend. Sehr empfehlenswert.</span>
+        <span data-lang="ru">Отличное кафе! Очень вкусный кофе и пирожные. Здесь так уютно проводить время с кошками! Всё очень чисто и приятно. Я даже выпил вторую чашку кофе. Также можно платить евро. Кошки так расслабляют. Очень рекомендую.</span>
+      </p>
+      <div class="review-author">Google</div>
+      <div class="review-meta">
+        <span data-lang="cs">Ověřená recenze · 100–200 Kč</span>
+        <span data-lang="en">Verified review · 100–200 Kč</span>
+        <span data-lang="de">Verifizierte Bewertung · 100–200 Kč</span>
+        <span data-lang="ru">Проверенный отзыв · 100–200 Kč</span>
+      </div>
+      <div class="review-badges">
+        <span class="badge">€ EUR ✓</span>
+        <span class="badge">
+          <span data-lang="cs">Velmi ticho</span><span data-lang="en">Very quiet</span><span data-lang="de">Sehr ruhig</span><span data-lang="ru">Очень тихо</span>
+        </span>
+        <span class="badge">
+          <span data-lang="cs">Servis ★5</span><span data-lang="en">Service ★5</span><span data-lang="de">Service ★5</span><span data-lang="ru">Сервис ★5</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<div class="info-section" id="info">
+  <div class="info-inner">
+    <p class="section-title fade-up">
+      <span data-lang="cs">Navštivte nás 📍</span>
+      <span data-lang="en">Visit Us 📍</span>
+      <span data-lang="de">Besuchen Sie uns 📍</span>
+      <span data-lang="ru">Посетите нас 📍</span>
+    </p>
+    <div class="divider"></div>
+    <div class="info-grid fade-up">
+      <div class="info-card">
+        <div class="info-icon">🕐</div>
+        <h4><span data-lang="cs">Otevírací doba</span><span data-lang="en">Opening Hours</span><span data-lang="de">Öffnungszeiten</span><span data-lang="ru">Часы работы</span></h4>
+        <p>
+          <span data-lang="cs">Po–Pá: 9:00–19:00<br>So–Ne: 10:00–20:00</span>
+          <span data-lang="en">Mon–Fri: 9:00–19:00<br>Sat–Sun: 10:00–20:00</span>
+          <span data-lang="de">Mo–Fr: 9:00–19:00<br>Sa–So: 10:00–20:00</span>
+          <span data-lang="ru">Пн–Пт: 9:00–19:00<br>Сб–Вс: 10:00–20:00</span>
+        </p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">💳</div>
+        <h4><span data-lang="cs">Platby</span><span data-lang="en">Payments</span><span data-lang="de">Zahlungen</span><span data-lang="ru">Оплата</span></h4>
+        <p>
+          <span data-lang="cs">CZK · EUR · Platební karta<br>Bezdotykové platby</span>
+          <span data-lang="en">CZK · EUR · Card<br>Contactless payments</span>
+          <span data-lang="de">CZK · EUR · Karte<br>Kontaktloses Bezahlen</span>
+          <span data-lang="ru">CZK · EUR · Карта<br>Бесконтактная оплата</span>
+        </p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🚫</div>
+        <h4><span data-lang="cs">Rezervace</span><span data-lang="en">Reservations</span><span data-lang="de">Reservierungen</span><span data-lang="ru">Бронирование</span></h4>
+        <p>
+          <span data-lang="cs">Není nutná rezervace. Přijďte kdykoliv — budeme rádi!</span>
+          <span data-lang="en">No reservation needed. Come any time — we'll be happy to see you!</span>
+          <span data-lang="de">Keine Reservierung erforderlich. Kommen Sie jederzeit — wir freuen uns auf Sie!</span>
+          <span data-lang="ru">Бронирование не нужно. Приходите в любое время — мы будем рады!</span>
+        </p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🔇</div>
+        <h4><span data-lang="cs">Prostředí</span><span data-lang="en">Atmosphere</span><span data-lang="de">Umgebung</span><span data-lang="ru">Атмосфера</span></h4>
+        <p>
+          <span data-lang="cs">Velmi tiché, klidné — ideální pro rozhovor, čtení nebo práci</span>
+          <span data-lang="en">Very quiet and calm — ideal for conversation, reading or working</span>
+          <span data-lang="de">Sehr ruhig und entspannt — ideal für Gespräche, Lesen oder Arbeiten</span>
+          <span data-lang="ru">Очень тихо и спокойно — идеально для разговора, чтения или работы</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-f">🐱 <span data-lang="cs">Kočičí Kavárna</span><span data-lang="en">Cat Café</span><span data-lang="de">Katzencafé</span><span data-lang="ru">Кошачья Кофейня</span></div>
+  <p>☕ · 🐾 · 🍰</p>
+  <p style="margin-top:16px; opacity:.4; font-size:12px;">
+    <span data-lang="cs">Kočičí kavárna · Všechna práva vyhrazena</span>
+    <span data-lang="en">Cat Café · All rights reserved</span>
+    <span data-lang="de">Katzencafé · Alle Rechte vorbehalten</span>
+    <span data-lang="ru">Кошачья кофейня · Все права защищены</span>
+  </p>
+</footer>
+
+<!-- QR CODE LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  // Generate QR code
+  document.addEventListener('DOMContentLoaded', function() {
+    try {
+      new QRCode(document.getElementById("qrcode"), {
+        text: window.location.href || "https://cat-cafe.cz/menu",
+        width: 150,
+        height: 150,
+        colorDark: "#2c1a0e",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    } catch(e) {
+      document.getElementById("qrcode").innerHTML = '<div style="width:150px;height:150px;background:#f0e8de;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#6b3f1e;font-size:12px;text-align:center;padding:10px;">QR<br>Menu</div>';
+    }
+  });
+
+  // Language switcher
+  function setLang(lang) {
+    document.body.className = 'lang-' + lang;
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
